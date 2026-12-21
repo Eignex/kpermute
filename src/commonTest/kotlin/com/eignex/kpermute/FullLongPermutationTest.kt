@@ -69,7 +69,7 @@ class FullLongPermutationTest {
         val p = FullLongPermutation(Random(1))
         val start = ULong.MAX_VALUE.toLong() - 3L // -4L
         val itr = p.iterator(start)
-        repeat(4) { itr.nextLong() }
+        repeat(4) { assertEquals(p.encode(start + it), itr.nextLong()) }
         assertFailsWith<NoSuchElementException> { itr.nextLong() }
     }
 

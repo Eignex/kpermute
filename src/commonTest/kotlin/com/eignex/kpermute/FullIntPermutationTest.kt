@@ -59,7 +59,7 @@ class FullIntPermutationTest {
         val p = FullIntPermutation(Random(1))
         val start = UInt.MAX_VALUE.toInt() - 3
         val itr = p.iterator(start)
-        repeat(4) { itr.nextInt() }
+        repeat(4) { assertEquals(p.encode(start + it), itr.nextInt()) }
         assertFailsWith<NoSuchElementException> { itr.nextInt() }
     }
 
